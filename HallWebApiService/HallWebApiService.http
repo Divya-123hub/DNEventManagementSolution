@@ -1,0 +1,6 @@
+@HallWebApiService_HostAddress = http://localhost:5128
+
+GET {{HallWebApiService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

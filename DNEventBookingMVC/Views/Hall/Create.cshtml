@@ -1,0 +1,61 @@
+﻿@model DNEventBookingMVC.Models.HallsMVC
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="container">
+    <h1>Create</h1>
+    <h4>HallDto</h4>
+    <hr />
+    <form asp-action="Create" asp-controller="Hall" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="form-group">
+            <label asp-for="HallId" class="control-label"></label>
+            <input asp-for="HallId" class="form-control" readonly />
+            <span asp-validation-for="HallId" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Address" class="control-label"></label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Branch" class="control-label"></label>
+            <input asp-for="Branch" class="form-control" />
+            <span asp-validation-for="Branch" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="ChargePerHour" class="control-label"></label>
+            <input asp-for="ChargePerHour" class="form-control" />
+            <span asp-validation-for="ChargePerHour" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="ContactNumber" class="control-label"></label>
+            <input asp-for="ContactNumber" class="form-control" />
+            <span asp-validation-for="ContactNumber" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="ImageUrl" class="control-label"></label>
+            <input asp-for="ImageUrl" class="form-control" placeholder="Enter image URL" />
+            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+        </div>
+
+        <div class="form-group form-check">
+            <label class="form-check-label">
+                <input class="form-check-input" asp-for="IsAvailable" /> @Html.DisplayNameFor(model => model.IsAvailable)
+            </label>
+        </div>
+        
+            <div class="form-group mt-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+        </div>
+       
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

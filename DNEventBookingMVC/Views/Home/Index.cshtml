@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container">
+    <div class="text-center">
+        <h1 class="display-4">Welcome to DNEventBookingMVC</h1>
+        <p>
+            <a asp-controller="Hall" asp-action="Index" class="btn btn-primary">Explore Halls</a>
+        </p>
+        <p>Current Date and Time: @DateTime.Now.ToString("hh:mm tt zzz on dddd, MMMM dd, yyyy")</p>
+        <!-- Displays: 10:57 AM IST on Thursday, August 14, 2025 -->
+    </div>
+</div>
