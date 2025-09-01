@@ -1,6 +1,21 @@
 ﻿@{
     ViewData["Title"] = "Privacy Policy";
+    @inject IHttpContextAccessor HttpContextAccessor
+
+    var session = HttpContextAccessor.HttpContext?.Session;
+    var userName = session?.GetString("Username") ?? "Guest";
+    var loginTime = session?.GetString("LoginTime") ?? DateTime.Now.ToString("dd-MM-yyyy hh:mm:ss tt");
+    var passwordPlaceholder = "********"; // Masked password for security
 }
 <h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+@if (userName != "Guest")
+{
+    <div style="margin-bottom: 15px;">
+        <p><strong>Username:</strong> @userName</p>
+        <p><strong>Login Time:</strong> @loginTime</p>
+        <p><strong>Password:</strong> @passwordPlaceholder</p>
+    </div>
+}
+
+<p>This site is committed to protecting your privacy. We collect minimal user information to provide our services and ensure it is stored securely.</p>

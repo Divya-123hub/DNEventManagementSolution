@@ -16,7 +16,7 @@ namespace BookingWebApiService.Controllers
         private readonly string apiBase = "https://localhost:7245/api/Booking";
 
         [HttpGet]
-        [AllowAnonymous]
+        [Authorize(Roles = "Admin,User")]
         public async Task<IActionResult> GetAll()
         {
             //string url = $"{apiBase}/api/Booking";
@@ -51,7 +51,7 @@ namespace BookingWebApiService.Controllers
                 return BadRequest(ModelState);
             }
 
-            //string url = $"{apiBase}/api/Booking";
+            string url = $"https://localhost:7245/api/Booking/add";
             var data = JsonConvert.SerializeObject(booking);
             var content = new StringContent(data, Encoding.UTF8, "application/json");
 

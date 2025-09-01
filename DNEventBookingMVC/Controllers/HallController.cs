@@ -19,16 +19,20 @@ namespace DNEventBookingMVC.Controllers
             {
                 return RedirectToAction("Login", "Account");
             }
-            List<HallsMVC> halls = new();
 
-            using (var client = new HttpClient())
+            List<HallsMVC> halls = new List<HallsMVC>();
+
+            var handler = new HttpClientHandler
+            {
+                ServerCertificateCustomValidationCallback = (msg, cert, chain, errors) => true
+            };
+
+            using (var client = new HttpClient(handler) { Timeout = TimeSpan.FromMinutes(2) })
             {
                 string token = HttpContext.Session.GetString("JWToken");
                 if (!string.IsNullOrEmpty(token))
-                {
-                    client.DefaultRequestHeaders.Authorization =
-                        new AuthenticationHeaderValue("Bearer", token);
-                }
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
                 var response = await client.GetAsync(apiBase);
                 if (response.IsSuccessStatusCode)
                 {
@@ -40,6 +44,38 @@ namespace DNEventBookingMVC.Controllers
                 return RedirectToAction("Error", "Home");
             }
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Details(int id)
+        {
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("JWToken")))
+                return RedirectToAction("Login", "Account");
+
+            HallsMVC hall = null;
+
+            var handler = new HttpClientHandler
+            {
+                ServerCertificateCustomValidationCallback = (msg, cert, chain, errors) => true
+            };
+
+            using (var client = new HttpClient(handler) { Timeout = TimeSpan.FromMinutes(2) })
+            {
+                string token = HttpContext.Session.GetString("JWToken");
+                if (!string.IsNullOrEmpty(token))
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+                var response = await client.GetAsync($"{apiBase}/{id}");
+                if (response.IsSuccessStatusCode)
+                {
+                    var data = await response.Content.ReadAsStringAsync();
+                    hall = JsonConvert.DeserializeObject<HallsMVC>(data);
+                    return View(hall);
+                }
+
+                return NotFound();
+            }
+        }
+
         [HttpGet]
         public IActionResult Create()
         {
@@ -55,13 +91,20 @@ namespace DNEventBookingMVC.Controllers
             var json = JsonConvert.SerializeObject(hall);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            using (var client = new HttpClient())
+            var handler = new HttpClientHandler
             {
+                ServerCertificateCustomValidationCallback = (msg, cert, chain, errors) => true
+            };
+
+            using (var client = new HttpClient(handler) { Timeout = TimeSpan.FromMinutes(2) })
+            {
+                string token = HttpContext.Session.GetString("JWToken");
+                if (!string.IsNullOrEmpty(token))
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
                 var response = await client.PostAsync(apiBase, content);
                 if (response.IsSuccessStatusCode)
-                {
                     return RedirectToAction("Index");
-                }
 
                 return RedirectToAction("Error", "Home");
             }
@@ -70,16 +113,22 @@ namespace DNEventBookingMVC.Controllers
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("JWToken")))
+                return RedirectToAction("Login", "Account");
+
             HallsMVC hall = null;
 
-            using (var client = new HttpClient())
+            var handler = new HttpClientHandler
             {
-                var token = HttpContext.Session.GetString("JWToken");
+                ServerCertificateCustomValidationCallback = (msg, cert, chain, errors) => true
+            };
+
+            using (var client = new HttpClient(handler) { Timeout = TimeSpan.FromMinutes(2) })
+            {
+                string token = HttpContext.Session.GetString("JWToken");
                 if (!string.IsNullOrEmpty(token))
-                {
-                    client.DefaultRequestHeaders.Authorization =
-                        new AuthenticationHeaderValue("Bearer", token);
-                }
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
                 var response = await client.GetAsync($"{apiBase}/{id}");
                 if (response.IsSuccessStatusCode)
                 {
@@ -101,68 +150,23 @@ namespace DNEventBookingMVC.Controllers
             var json = JsonConvert.SerializeObject(hall);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            using (var client = new HttpClient())
+            var handler = new HttpClientHandler
             {
-                var token = HttpContext.Session.GetString("JWToken");
+                ServerCertificateCustomValidationCallback = (msg, cert, chain, errors) => true
+            };
+
+            using (var client = new HttpClient(handler) { Timeout = TimeSpan.FromMinutes(2) })
+            {
+                string token = HttpContext.Session.GetString("JWToken");
                 if (!string.IsNullOrEmpty(token))
-                {
-                    client.DefaultRequestHeaders.Authorization =
-                        new AuthenticationHeaderValue("Bearer", token);
-                }
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
                 var response = await client.PutAsync($"{apiBase}/{id}", content);
                 if (response.IsSuccessStatusCode)
-                {
-                    return RedirectToAction("Index");
-                }
+                    return RedirectToAction("Details", new { id = id }); // Redirect to Details with the updated ID
 
                 return RedirectToAction("Error", "Home");
             }
         }
-
-
-
-        [HttpGet]
-        public async Task<IActionResult> Details(int id)
-        {
-            HallsMVC hall = null;
-
-            using (var client = new HttpClient())
-            {
-                var response = await client.GetAsync($"{apiBase}/{id}");
-                if (response.IsSuccessStatusCode)
-                {
-                    var data = await response.Content.ReadAsStringAsync();
-                    hall = JsonConvert.DeserializeObject<HallsMVC>(data);
-                    return View(hall);
-                }
-
-                return NotFound();
-            }
-        }
-
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> Delete(int id)
-        //{
-        //    var token = HttpContext.Session.GetString("JWToken");
-        //    if (string.IsNullOrEmpty(token)) return RedirectToAction("Login", "Account");
-
-        //    using var client = new HttpClient();
-        //    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-
-        //    var response = await client.DeleteAsync($"https://localhost:7190/api/Hall{id}");
-        //    if (!response.IsSuccessStatusCode)
-        //    {
-        //        TempData["ErrorMessage"] = $"Delete failed: {response.StatusCode}";
-        //        return RedirectToAction("Index");
-        //    }
-
-        //    TempData["SuccessMessage"] = "Hall deleted successfully.";
-        //    return RedirectToAction("Index");
-        //}
-
     }
 }
-
-    
-

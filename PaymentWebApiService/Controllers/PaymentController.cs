@@ -50,7 +50,7 @@ namespace PaymentWebApiService.Controllers
                 return BadRequest(ModelState);
             }
 
-            //string url = $"{apiBase}/api/Payment";
+            string url = $"https://localhost:7245/api/Payment/create";
             var data = JsonConvert.SerializeObject(payment);
             var content = new StringContent(data, Encoding.UTF8, "application/json");
 
@@ -62,7 +62,7 @@ namespace PaymentWebApiService.Controllers
                     client.DefaultRequestHeaders.Authorization =
                         new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
                 }
-                var response = await client.PostAsync(apiBase, content);
+                var response = await client.PostAsync(url, content);
                 if (response.IsSuccessStatusCode)
                 {
                     return Created();

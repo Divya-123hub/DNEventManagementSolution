@@ -17,7 +17,7 @@ namespace DatabaseApiService.Controllers
             _repository = repository;
         }
 
-        [HttpPost]
+        [HttpPost("add")]
         public async Task<IActionResult> AddBooking([FromBody] Booking booking)
         {
             if (booking == null)
@@ -45,7 +45,7 @@ namespace DatabaseApiService.Controllers
                 return NotFound();
             return Ok(booking);
         }
-        [HttpPost]
+        [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] Booking booking)
         {
             if (booking == null) return BadRequest();

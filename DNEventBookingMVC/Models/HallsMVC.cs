@@ -4,18 +4,15 @@ namespace DNEventBookingMVC.Models
 {
     public class HallsMVC
     {
-        [Key]
         public int HallId { get; set; }
-        [Required]
         public string Address { get; set; }
-        [Required]
         public string Branch { get; set; }
-        [Required]
-        public string ChargePerHour { get; set; }
-        [Required]
+        public decimal ChargePerHour { get; set; }
         public string ContactNumber { get; set; }
         public string ImageUrl { get; set; }
         public bool IsAvailable { get; set; }
 
+        // Add the missing BookingId property to resolve the error  
+        public int BookingId { get; set; }
     }
 }

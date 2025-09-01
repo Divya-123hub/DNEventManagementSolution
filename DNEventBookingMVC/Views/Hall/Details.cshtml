@@ -43,12 +43,24 @@
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.IsAvailable)
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IsAvailable)
+        <dt class="col-sm-2">
+            Hall Image URL
+        </dt>
+        <dd class="col-sm-10">
+            <p>Loaded URL: @Model.ImageUrl</p>
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="image-container">
+                    <img src="@Model.ImageUrl" alt="Hall Image at @Model.Address" class="hall-image" onload="this.classList.add('loaded');" onerror="this.onerror=null; this.src='/images/default.jpg';" />
+                </div>
+            }
+            else
+            {
+                <span>No image available</span>
+            }
         </dd>
     </dl>
 </div>
 <div>
-    @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
 </div>

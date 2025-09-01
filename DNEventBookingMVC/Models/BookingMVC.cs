@@ -7,7 +7,6 @@ namespace DNEventBookingMVC.Models
         public int BookingId { get; set; }
         public int UserId { get; set; }
         public int HallId { get; set; }
-        [Required]
         public string EventType { get; set; }
         public int Duration { get; set; }
         public int MaxPeople { get; set; }

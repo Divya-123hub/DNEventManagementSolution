@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DatabaseApiService.Migrations
 {
     [DbContext(typeof(EventBookingDbContext))]
-    [Migration("20250820101217_InitialCreate")]
+    [Migration("20250830082447_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

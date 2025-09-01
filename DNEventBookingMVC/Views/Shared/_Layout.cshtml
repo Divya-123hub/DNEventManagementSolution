@@ -44,9 +44,12 @@
                         </li>
                     </ul>
                 </div>
-                <ul class="navbar-nav ml-auto">
+                <ul class="navbar-nav">
                     @if (string.IsNullOrEmpty(token))
                     {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Register">Register</a>
+                        </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Account" asp-action="Login">Login</a>
                         </li>
@@ -62,7 +65,6 @@
                     }
                 </ul>
 
-
             </div>
         </nav>
     </header>
@@ -72,11 +74,11 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    @* <footer class="border-top footer text-muted">
         <div class="container">
             &copy; 2025 - DNEventBookingMVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
-    </footer>
+    </footer> *@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

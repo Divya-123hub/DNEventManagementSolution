@@ -10,11 +10,7 @@
     <hr />
     <form asp-action="Create" asp-controller="Hall" method="post">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-        <div class="form-group">
-            <label asp-for="HallId" class="control-label"></label>
-            <input asp-for="HallId" class="form-control" readonly />
-            <span asp-validation-for="HallId" class="text-danger"></span>
-        </div>
+
         <div class="form-group">
             <label asp-for="Address" class="control-label"></label>
             <input asp-for="Address" class="form-control" />

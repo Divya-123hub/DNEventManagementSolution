@@ -78,7 +78,7 @@ namespace DNEventBookingMVC.Controllers
 
             using (var client = new HttpClient())
             {
-                var response = await client.GetAsync($"{apiBase}/{id}");
+                var response = await client.GetAsync($"https://localhost:7069/api/Booking/{id}");
                 if (response.IsSuccessStatusCode)
                 {
                     var data = await response.Content.ReadAsStringAsync();
@@ -100,7 +100,7 @@ namespace DNEventBookingMVC.Controllers
 
             using (var client = new HttpClient())
             {
-                var response = await client.PutAsync($"{apiBase}/{id}", content);
+                var response = await client.PutAsync($"https://localhost:7069/api/Booking/{id}", content);
                 if (response.IsSuccessStatusCode)
                 {
                     return RedirectToAction("Index");
@@ -116,7 +116,7 @@ namespace DNEventBookingMVC.Controllers
 
             using (var client = new HttpClient())
             {
-                var response = await client.GetAsync($"{apiBase}/{id}");
+                var response = await client.GetAsync($"https://localhost:7069/api/Booking/{id}");
                 if (response.IsSuccessStatusCode)
                 {
                     var data = await response.Content.ReadAsStringAsync();

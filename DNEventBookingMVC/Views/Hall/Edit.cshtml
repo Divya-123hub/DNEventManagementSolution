@@ -14,7 +14,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
                 <label asp-for="HallId" class="control-label"></label>
-                <input asp-for="HallId" class="form-control" />
+                <input asp-for="HallId" class="form-control" readonly />
                 <span asp-validation-for="HallId" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -37,22 +37,32 @@
                 <input asp-for="ContactNumber" class="form-control" />
                 <span asp-validation-for="ContactNumber" class="text-danger"></span>
             </div>
+            <div class="form-group">
+                <label asp-for="ImageUrl" class="control-label"></label>
+                <input asp-for="ImageUrl" class="form-control" pattern="https?://.+" title="Please enter a valid URL starting with http:// or https://" required />
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <div class="mt-2">
+                        <img src="@(Uri.IsWellFormedUriString(Model.ImageUrl, UriKind.Absolute) ? Model.ImageUrl : "/images/default.jpg")" alt="Current Hall Image at @Model.Address" class="hall-image" onerror="this.src='/images/default.jpg';" />
+                    </div>
+                }
+            </div>
             <div class="form-group form-check">
                 <label class="form-check-label">
                     <input class="form-check-input" asp-for="IsAvailable" /> @Html.DisplayNameFor(model => model.IsAvailable)
                 </label>
             </div>
-            <div class="form-group">
+            <div class="form-group mt-3">
                 <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
             </div>
+            <div id="saveMessage" class="mt-2 text-success" style="display:none;"></div>
         </form>
     </div>
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
 </div>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
+

@@ -2,13 +2,40 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="container">
-    <div class="text-center">
-        <h1 class="display-4">Welcome to DNEventBookingMVC</h1>
-        <p>
-            <a asp-controller="Hall" asp-action="Index" class="btn btn-primary">Explore Halls</a>
-        </p>
-        <p>Current Date and Time: @DateTime.Now.ToString("hh:mm tt zzz on dddd, MMMM dd, yyyy")</p>
-        <!-- Displays: 10:57 AM IST on Thursday, August 14, 2025 -->
+<div class="hero">
+    <h1>The Best Time To Celebrate</h1>
+    <p>Cakes are Special! Every birthday, every celebration ends with something sweet, a cake, and people remember.</p>
+    <button class="btn btn-meet">MEET THE TEAM</button>
+    <a class="btn btn-services" asp-controller="Hall" asp-action="Index">OUR SERVICES</a>
+</div>
+<div class="how-it-works">
+    <h2>How it Works</h2>
+    <div>
+        <img src="https://cdn-icons-png.flaticon.com/512/3081/3081086.png" alt="Post an Event">
+        <h3>Post an Event</h3>
+        <p>Post your event with filling details such as date, time, location etc.</p>
+    </div>
+    <div>
+        <img src="https://cdn-icons-png.flaticon.com/512/10303/10303866.png" alt="Invite Friends or Groups">
+        <h3>Invite Friends or Groups</h3>
+        <p>Invite your friends or groups. Easy to Create Groups.</p>
+    </div>
+    <div>
+        <img src="https://cdn-icons-png.flaticon.com/512/1077/1077035.png" alt="Get Contribution">
+        <h3>Get Contribution</h3>
+        <p>Interested user can join the party by doing some contribution.</p>
     </div>
 </div>
+<div class="why-post">
+    <img src="https://i.pinimg.com/736x/04/7c/7b/047c7b61b268faa778e85377a110c050.jpg" alt="Party Image">
+    <div>
+        <h2>Why Post an Event here</h2>
+        <ul>
+            <li>Receive Contribution</li>
+            <li>Avoid manual process of sending invite</li>
+            <li>Fast Payment</li>
+            <li>Get Service Providers</li>
+        </ul>
+    </div>
+</div>
+

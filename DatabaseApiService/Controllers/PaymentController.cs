@@ -8,25 +8,29 @@ namespace DatabaseApiService.Controllers
     [Route("api/[controller]")]
     public class PaymentController : Controller
     {
-        private readonly PaymentRepository _repository;
+        private readonly IPaymentRepository _repository;
 
-        public PaymentController(PaymentRepository repository)
+        public PaymentController(IPaymentRepository repository)
         {
             _repository = repository;
         }
-        [HttpPost]
-        public async Task<IActionResult> AddPayment([FromBody] Payment payment)
+        [HttpPost("create")]
+        public async Task<IActionResult> Create([FromBody] Payment payment)
         {
             if (payment == null)
                 return BadRequest();
 
             var result = await _repository.AddAsync(payment);
 
-            if (result > 0)
-                return Ok("Payment added successfully");
-            else
-                return StatusCode(500, "An error occurred while adding the payment");
+            if (result <= 0)
+                return StatusCode(500, "An error occurred while creating the payment");
+
+            // return 201 Created with the new payment resource
+            return CreatedAtAction(nameof(GetPayment), new { id = payment.PaymentId }, payment);
         }
+
+
+
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Payment>>> GetAllPayments()
         {
